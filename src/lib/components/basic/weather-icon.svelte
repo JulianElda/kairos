@@ -6,11 +6,14 @@
     isDayIcon: boolean;
   }
   const { code, isDayIcon }: WeatherDescriptionProps = $props();
+
+  const Component = $derived(
+    isDayIcon
+      ? weatherDescriptions[code]?.icon
+      : weatherDescriptions[code]?.iconNight,
+  );
 </script>
 
-{#if weatherDescriptions[code].icon}
-  {@const Component = isDayIcon
-    ? weatherDescriptions[code].icon
-    : weatherDescriptions[code].iconNight}
+{#if Component}
   <Component />
 {/if}

@@ -40,7 +40,7 @@ export function getCurrentTemperature(weatherData: WeatherResponse) {
 }
 
 export function getCurrentWeatherDescription(weatherData: WeatherResponse) {
-  return weatherDescriptions[weatherData.current.weather_code].description;
+  return weatherDescriptions[weatherData.current.weather_code]?.description;
 }
 
 export function getDailyDayname(weatherData: WeatherResponse, index: number) {

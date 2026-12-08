@@ -18,11 +18,7 @@ import DayModerateDrizzleIcon from "$lib/components/icons/53-day.svelte";
 import NightModerateDrizzleIcon from "$lib/components/icons/53-night.svelte";
 import DayDenseDrizzleIcon from "$lib/components/icons/55-day.svelte";
 import NightDenseDrizzleIcon from "$lib/components/icons/55-night.svelte";
-//import DayLightFreezingDrizzleIcon from "$lib/icons/56-day.svelte";
-//import DayDenseFreezingDrizzleIcon from "$lib/icons/57-day.svelte";
 import DaySlightRainIcon from "$lib/components/icons/61-day.svelte";
-//import NightLightFreezingDrizzleIcon from "$lib/icons/56-night.svelte";
-//import NightDenseFreezingDrizzleIcon from "$lib/icons/57-night.svelte";
 import NightSlightRainIcon from "$lib/components/icons/61-night.svelte";
 import DayModerateRainIcon from "$lib/components/icons/63-day.svelte";
 import NightModerateRainIcon from "$lib/components/icons/63-night.svelte";
@@ -38,9 +34,7 @@ import DayModerateSnowFallIcon from "$lib/components/icons/73-day.svelte";
 import NightModerateSnowFallIcon from "$lib/components/icons/73-night.svelte";
 import DayHeavySnowFallIcon from "$lib/components/icons/75-day.svelte";
 import NightHeavySnowFallIcon from "$lib/components/icons/75-night.svelte";
-//import DaySnowGrainsIcon from "$lib/icons/77-day.svelte";
 import DaySlightRainShowersIcon from "$lib/components/icons/80-day.svelte";
-//import NightSnowGrainsIcon from "$lib/icons/77-night.svelte";
 import NightSlightRainShowersIcon from "$lib/components/icons/80-night.svelte";
 import DayModerateRainShowersIcon from "$lib/components/icons/81-day.svelte";
 import NightModerateRainShowersIcon from "$lib/components/icons/81-night.svelte";
@@ -64,7 +58,10 @@ interface WeatherDescription {
   iconNight?: Component;
 }
 
-export const weatherDescriptions: Record<number, WeatherDescription> = {
+// Partial: Open-Meteo can send codes missing here, or null for missing data.
+type WeatherDescriptions = Partial<Record<number, WeatherDescription>>;
+
+export const weatherDescriptions: WeatherDescriptions = {
   0: {
     code: 0,
     description: "Clear sky",
@@ -119,8 +116,19 @@ export const weatherDescriptions: Record<number, WeatherDescription> = {
     icon: DayDenseDrizzleIcon,
     iconNight: NightDenseDrizzleIcon,
   },
-  //56: { code: 56, description: "Light freezing drizzle", icon: DayLightFreezingDrizzleIcon, iconNight: NightLightFreezingDrizzleIcon },
-  //57: { code: 57, description: "Dense freezing drizzle", icon: DayDenseFreezingDrizzleIcon, iconNight: NightDenseFreezingDrizzleIcon },
+  // 56/57 have no own icons yet: reuse the freezing rain ones.
+  56: {
+    code: 56,
+    description: "Light freezing drizzle",
+    icon: DayLightFreezingRainIcon,
+    iconNight: NightLightFreezingRainIcon,
+  },
+  57: {
+    code: 57,
+    description: "Dense freezing drizzle",
+    icon: DayHeavyFreezingRainIcon,
+    iconNight: NightHeavyFreezingRainIcon,
+  },
   61: {
     code: 61,
     description: "Slight rain",
@@ -169,7 +177,13 @@ export const weatherDescriptions: Record<number, WeatherDescription> = {
     icon: DayHeavySnowFallIcon,
     iconNight: NightHeavySnowFallIcon,
   },
-  //77: { code: 77, description: "Snow grains", icon: DaySnowGrainsIcon, iconNight: NightSnowGrainsIcon },
+  // 77 has no own icon yet: reuse the slight snow fall one.
+  77: {
+    code: 77,
+    description: "Snow grains",
+    icon: DaySlightSnowFallIcon,
+    iconNight: NightSlightSnowFallIcon,
+  },
   80: {
     code: 80,
     description: "Slight rain showers",
