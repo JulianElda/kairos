@@ -2,7 +2,11 @@ import { SvelteDate } from "svelte/reactivity";
 
 import type { WeatherResponse } from "./types/weather.types";
 
-import { formatDailyDisplayDay, formatToHourISOString } from "./time.utils";
+import {
+  formatDailyDisplayDay,
+  formatToHourISOString,
+  isDayTime,
+} from "./time.utils";
 import { weatherDescriptions } from "./weather";
 
 export function getCurrentHourApparentTemperature(
@@ -41,6 +45,17 @@ export function getCurrentTemperature(weatherData: WeatherResponse) {
 
 export function getCurrentWeatherDescription(weatherData: WeatherResponse) {
   return weatherDescriptions[weatherData.current.weather_code]?.description;
+}
+
+// Icon file name of the current weather, e.g. "03-night"; undefined for
+// unmapped codes, which have no icon.
+export function getCurrentWeatherIconName(weatherData: WeatherResponse) {
+  const code = weatherData.current.weather_code;
+  if (!weatherDescriptions[code]) {
+    return;
+  }
+  const variant = isDayTime(weatherData) ? "day" : "night";
+  return `${String(code).padStart(2, "0")}-${variant}`;
 }
 
 export function getDailyDayname(weatherData: WeatherResponse, index: number) {

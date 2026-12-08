@@ -1,7 +1,5 @@
 # TODOS
 
-- add favicon
-
 # Known limitations
 
 - There is no dedicated UI for geolocation permission denial or error states.

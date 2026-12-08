@@ -7,3 +7,4 @@
 - Display sunrise/sunset, UV index, humidity, wind speed, and apparent temperature.
 - Dark mode with a footer toggle that remembers your preference and avoids flashing on load.
 - Contextual weather icons that visually represent current conditions; each icon has day and night variants and is selected from the reported weather code.
+- A favicon that shows the current weather icon and follows the geolocation refresh; it is drawn in light or dark ink to match the browser theme.

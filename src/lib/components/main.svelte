@@ -4,6 +4,7 @@
   import { getLocationName, getWeatherData } from "$lib/apis";
   import { onMount } from "svelte";
 
+  import Favicon from "./basic/favicon.svelte";
   import Footer from "./basic/footer.svelte";
   import Loader from "./basic/loader.svelte";
   import CurrentWeather from "./weather/current/current-weather.svelte";
@@ -47,6 +48,8 @@
     );
   });
 </script>
+
+<Favicon weatherData={data} />
 
 <div class="flex flex-col gap-5">
   {#if isLoading}
