@@ -18,6 +18,10 @@ import DayModerateDrizzleIcon from "$lib/components/icons/53-day.svelte";
 import NightModerateDrizzleIcon from "$lib/components/icons/53-night.svelte";
 import DayDenseDrizzleIcon from "$lib/components/icons/55-day.svelte";
 import NightDenseDrizzleIcon from "$lib/components/icons/55-night.svelte";
+import DayLightFreezingDrizzleIcon from "$lib/components/icons/56-day.svelte";
+import NightLightFreezingDrizzleIcon from "$lib/components/icons/56-night.svelte";
+import DayDenseFreezingDrizzleIcon from "$lib/components/icons/57-day.svelte";
+import NightDenseFreezingDrizzleIcon from "$lib/components/icons/57-night.svelte";
 import DaySlightRainIcon from "$lib/components/icons/61-day.svelte";
 import NightSlightRainIcon from "$lib/components/icons/61-night.svelte";
 import DayModerateRainIcon from "$lib/components/icons/63-day.svelte";
@@ -34,6 +38,8 @@ import DayModerateSnowFallIcon from "$lib/components/icons/73-day.svelte";
 import NightModerateSnowFallIcon from "$lib/components/icons/73-night.svelte";
 import DayHeavySnowFallIcon from "$lib/components/icons/75-day.svelte";
 import NightHeavySnowFallIcon from "$lib/components/icons/75-night.svelte";
+import DaySnowGrainsIcon from "$lib/components/icons/77-day.svelte";
+import NightSnowGrainsIcon from "$lib/components/icons/77-night.svelte";
 import DaySlightRainShowersIcon from "$lib/components/icons/80-day.svelte";
 import NightSlightRainShowersIcon from "$lib/components/icons/80-night.svelte";
 import DayModerateRainShowersIcon from "$lib/components/icons/81-day.svelte";
@@ -116,18 +122,17 @@ export const weatherDescriptions: WeatherDescriptions = {
     icon: DayDenseDrizzleIcon,
     iconNight: NightDenseDrizzleIcon,
   },
-  // 56/57 have no own icons yet: reuse the freezing rain ones.
   56: {
     code: 56,
     description: "Light freezing drizzle",
-    icon: DayLightFreezingRainIcon,
-    iconNight: NightLightFreezingRainIcon,
+    icon: DayLightFreezingDrizzleIcon,
+    iconNight: NightLightFreezingDrizzleIcon,
   },
   57: {
     code: 57,
     description: "Dense freezing drizzle",
-    icon: DayHeavyFreezingRainIcon,
-    iconNight: NightHeavyFreezingRainIcon,
+    icon: DayDenseFreezingDrizzleIcon,
+    iconNight: NightDenseFreezingDrizzleIcon,
   },
   61: {
     code: 61,
@@ -177,12 +182,11 @@ export const weatherDescriptions: WeatherDescriptions = {
     icon: DayHeavySnowFallIcon,
     iconNight: NightHeavySnowFallIcon,
   },
-  // 77 has no own icon yet: reuse the slight snow fall one.
   77: {
     code: 77,
     description: "Snow grains",
-    icon: DaySlightSnowFallIcon,
-    iconNight: NightSlightSnowFallIcon,
+    icon: DaySnowGrainsIcon,
+    iconNight: NightSnowGrainsIcon,
   },
   80: {
     code: 80,
