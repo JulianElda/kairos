@@ -1,4 +1,7 @@
 {
-  "**/*.{js,jsx,ts,tsx}": ["oxlint", "oxfmt"],
-  "**/*.{css,html,json,yaml,yml,md}": "oxfmt"
+  "**/*.{js,jsx,ts,tsx}": [
+    "oxlint --no-error-on-unmatched-pattern",
+    "oxfmt --no-error-on-unmatched-pattern"
+  ],
+  "**/*.{css,html,json,yaml,yml,md}": "oxfmt --no-error-on-unmatched-pattern"
 }
