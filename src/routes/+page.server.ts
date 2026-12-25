@@ -1,6 +1,6 @@
-import type { WeatherResponse } from "$lib/types/weather.types";
+import type { WeatherResponse } from "#lib/types/weather.types.ts";
 
-import { getWeatherData } from "$lib/apis";
+import { getWeatherData } from "#lib/apis.ts";
 
 import type { PageServerLoad } from "./$types";
 

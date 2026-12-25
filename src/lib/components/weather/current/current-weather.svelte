@@ -1,13 +1,14 @@
 <script lang="ts">
-  import type { WeatherResponse } from "$lib/types/weather.types";
+  import { Card } from "@julianelda/domos";
 
-  import WeatherIcon from "$lib/components/basic/weather-icon.svelte";
-  import { isDayTime } from "$lib/time.utils";
+  import type { WeatherResponse } from "#lib/types/weather.types.ts";
+
+  import WeatherIcon from "#lib/components/basic/weather-icon.svelte";
+  import { isDayTime } from "#lib/time.utils.ts";
   import {
     getCurrentTemperature,
     getCurrentWeatherDescription,
-  } from "$lib/weather.utils";
-  import { Card } from "@julianelda/domos";
+  } from "#lib/weather.utils.ts";
 
   interface CurrentWeatherProps {
     location: string;
@@ -18,9 +19,7 @@
 </script>
 
 <svelte:head>
-  <title>
-    {location} - {getCurrentTemperature(weatherData)}
-  </title>
+  <title>{location} - {getCurrentTemperature(weatherData)}</title>
 </svelte:head>
 
 <Card>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Main from "$lib/components/main.svelte";
+  import Main from "#lib/components/main.svelte";
 
   import type { PageProps } from "./$types";
 
@@ -8,8 +8,9 @@
 
 <svelte:head>
   <title>
-    {data.city} - {Math.floor(data.weatherData.current.temperature_2m)}{data
-      .weatherData.current_units.temperature_2m}
+    {data.city} - {Math.floor(data.weatherData.current.temperature_2m)}{
+      data.weatherData.current_units.temperature_2m
+    }
   </title>
   <meta
     name="description"

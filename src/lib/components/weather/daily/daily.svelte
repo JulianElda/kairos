@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { WeatherResponse } from "$lib/types/weather.types";
+  import type { WeatherResponse } from "#lib/types/weather.types.ts";
 
-  import WeatherIcon from "$lib/components/basic/weather-icon.svelte";
+  import WeatherIcon from "#lib/components/basic/weather-icon.svelte";
   import {
     getDailyDayname,
     getDailyMaxTemperature,
     getDailyMinTemperature,
     getDailyWeatherCode,
-  } from "$lib/weather.utils";
+  } from "#lib/weather.utils.ts";
 
   interface DailyProps {
     index: number;

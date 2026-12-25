@@ -1,5 +1,8 @@
 <script lang="ts">
-  import type { WeatherResponse } from "$lib/types/weather.types";
+  import { Card } from "@julianelda/domos";
+  import { ArrowUp } from "@lucide/svelte";
+
+  import type { WeatherResponse } from "#lib/types/weather.types.ts";
 
   import {
     getCurrentHourApparentTemperature,
@@ -7,9 +10,7 @@
     getCurrentHourWindDirection,
     getCurrentHourWindSpeed,
     getDailyUVIndexMax,
-  } from "$lib/weather.utils";
-  import { Card } from "@julianelda/domos";
-  import { ArrowUp } from "@lucide/svelte";
+  } from "#lib/weather.utils.ts";
 
   interface DetailedWeatherProps {
     weatherData: WeatherResponse;

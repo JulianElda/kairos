@@ -1,8 +1,9 @@
 <script lang="ts">
-  import type { WeatherResponse } from "$lib/types/weather.types";
-
-  import { getLocationName, getWeatherData } from "$lib/apis";
   import { onMount } from "svelte";
+
+  import type { WeatherResponse } from "#lib/types/weather.types.ts";
+
+  import { getLocationName, getWeatherData } from "#lib/apis.ts";
 
   import Favicon from "./basic/favicon.svelte";
   import Footer from "./basic/footer.svelte";

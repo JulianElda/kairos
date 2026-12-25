@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { weatherDescriptions } from "$lib/weather";
+  import { weatherDescriptions } from "#lib/weather.ts";
 
   interface WeatherDescriptionProps {
     code: number;

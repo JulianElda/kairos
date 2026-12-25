@@ -1,10 +1,11 @@
 <script lang="ts">
-  import GithubMarkDark from "$lib/components/icons/github-mark-dark.svelte";
-  import GithubMarkLight from "$lib/components/icons/github-mark-light.svelte";
-  import ThemeMoon from "$lib/components/icons/theme-moon.svelte";
-  import ThemeSun from "$lib/components/icons/theme-sun.svelte";
   import Cookies from "js-cookie";
   import { onMount } from "svelte";
+
+  import GithubMarkDark from "#lib/components/icons/github-mark-dark.svelte";
+  import GithubMarkLight from "#lib/components/icons/github-mark-light.svelte";
+  import ThemeMoon from "#lib/components/icons/theme-moon.svelte";
+  import ThemeSun from "#lib/components/icons/theme-sun.svelte";
 
   import Hyperlink from "./hyperlink.svelte";
 
