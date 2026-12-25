@@ -12,7 +12,7 @@ default:
 format:
     bun run format
 
-# oxfmt without writing.
+# oxfmt without writing -- what CI runs.
 format-check:
     bun run format -- --check
 
@@ -32,7 +32,7 @@ build:
 test *ARGS:
     bun run test -- run {{ARGS}}
 
-# Every check, in order.
+# Everything CI runs, in CI's order.
 ci: format-check lint check build test
 
 # vite dev server.

@@ -95,7 +95,7 @@ kairos is a weather app that delivers weather information based on the request l
 - `test` (`vitest`)
 - `preview` (`vite preview`)
 
-`just ci` runs every check: format, lint, check, build and test.
+`just ci` runs what CI runs: format, lint, check, build and test. The workflow is `.github/workflows/ci.yml`, and it needs `NPM_GITHUB_TOKEN` as an Actions secret.
 
 `bun install` needs `NPM_GITHUB_TOKEN`, a GitHub token with `read:packages`, for the private Heliotrope font package.
 
