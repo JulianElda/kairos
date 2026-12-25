@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { WeatherResponse } from "$lib/types/weather.types";
+  import type { WeatherResponse } from "#lib/types/weather.types.ts";
 
-  import { getCurrentWeatherIconName } from "$lib/weather.utils";
+  import { getCurrentWeatherIconName } from "#lib/weather.utils.ts";
 
   interface FaviconProps {
     weatherData: WeatherResponse;

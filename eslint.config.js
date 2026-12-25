@@ -1,4 +1,5 @@
 import js from "@eslint/js";
+import { loadConfig } from "@sveltejs/load-config";
 import oxlint from "eslint-plugin-oxlint";
 import svelte from "eslint-plugin-svelte";
 import { defineConfig, includeIgnoreFile } from "eslint/config";
@@ -6,7 +7,9 @@ import globals from "globals";
 import path from "node:path";
 import ts from "typescript-eslint";
 
-import svelteConfig from "./svelte.config.js";
+import oxlintConfig from "./oxlint.config.ts";
+
+const svelteConfig = (await loadConfig("./", { traverse: false }))?.config;
 const gitignorePath = path.resolve(import.meta.dirname, ".gitignore");
 
 export default defineConfig(
@@ -20,6 +23,7 @@ export default defineConfig(
         ...globals.browser,
         ...globals.node,
       },
+      parserOptions: { tsconfigRootDir: import.meta.dirname },
     },
   },
   {
@@ -28,10 +32,10 @@ export default defineConfig(
       parserOptions: {
         extraFileExtensions: [".svelte"],
         parser: ts.parser,
-        projectService: true,
+        projectService: false,
         svelteConfig,
       },
     },
   },
-  ...oxlint.configs["flat/recommended"],
+  ...oxlint.buildFromOxlintConfig(oxlintConfig),
 );

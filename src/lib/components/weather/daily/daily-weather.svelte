@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { WeatherResponse } from "$lib/types/weather.types";
-
   import { Card } from "@julianelda/domos";
+
+  import type { WeatherResponse } from "#lib/types/weather.types.ts";
 
   import Daily from "./daily.svelte";
 

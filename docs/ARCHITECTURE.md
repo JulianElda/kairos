@@ -83,7 +83,9 @@ kairos is a weather app that delivers weather information based on the request l
 
 # Project setup
 
-Project setup is declared in `package.json` with scripts for:
+`flake.nix` provides the dev shell: bun, Node, `just` and the Chromium that the component tests run in. With direnv, `.envrc` loads it. The npm `playwright` version is pinned to the one in nixpkgs, and the shell prints a warning when the two differ.
+
+`just` lists the recipes. They wrap the scripts in `package.json`:
 
 - `build` (`vite build`)
 - `dev` (`vite dev`)
@@ -93,13 +95,17 @@ Project setup is declared in `package.json` with scripts for:
 - `test` (`vitest`)
 - `preview` (`vite preview`)
 
+`just ci` runs every check: format, lint, check, build and test.
+
+`bun install` needs `NPM_GITHUB_TOKEN`, a GitHub token with `read:packages`, for the private Heliotrope font package.
+
 The repo uses:
 
-- TypeScript and SvelteKit
+- TypeScript and SvelteKit, which is configured in `vite.config.ts`
+- `#lib/*` imports for `src/lib`, declared in `package.json`
 - `oxfmt` for formatting
-- `oxlint` and ESLint for linting
+- `oxlint` and ESLint for linting, with the Svelte preset from `@julianelda/lexis`
 - `vitest` for unit/component tests
-- `vitest-browser-svelte` for browser-aware Svelte test runs
-- `@playwright/test` and `@vitest/browser-playwright` as available test tooling dependencies
+- `vitest-browser-svelte` and `@vitest/browser-playwright` for browser-aware Svelte test runs
 - Husky for Git hook installation via the `prepare` script
-- `nano-staged` in `.github/hooks/lint.json` to run precommit lint checks on unstaged files
+- `nano-staged` to format and lint the staged files before a commit

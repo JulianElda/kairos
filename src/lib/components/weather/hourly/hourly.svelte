@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { WeatherResponse } from "$lib/types/weather.types";
+  import type { WeatherResponse } from "#lib/types/weather.types.ts";
 
-  import WeatherIcon from "$lib/components/basic/weather-icon.svelte";
-  import { isDayTime } from "$lib/time.utils";
+  import WeatherIcon from "#lib/components/basic/weather-icon.svelte";
+  import { isDayTime } from "#lib/time.utils.ts";
   import {
     getHourlyDisplayTime,
     getHourlyTemperature,
     getHourlyWeatherCode,
-  } from "$lib/weather.utils";
+  } from "#lib/weather.utils.ts";
 
   interface HourlyProps {
     index: number;
