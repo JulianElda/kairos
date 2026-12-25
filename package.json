@@ -12,7 +12,7 @@
     "dev": "vite dev",
     "format": "oxfmt",
     "lint": "oxlint && eslint .",
-    "prepare": "husky",
+    "prepare": "svelte-kit sync || echo \"\" && lefthook install",
     "preview": "vite preview",
     "test": "vitest"
   },
@@ -24,6 +24,9 @@
     "js-cookie": "^3.0.8"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@julianelda/lexis": "^5.0.0",
     "@sveltejs/adapter-vercel": "^7.0.5",
@@ -39,7 +42,7 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.15.1",
-    "husky": "^9.1.7",
+    "lefthook": "^2.3.3",
     "nano-staged": "^1.0.2",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",

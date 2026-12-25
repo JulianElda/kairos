@@ -107,5 +107,4 @@ The repo uses:
 - `oxlint` and ESLint for linting, with the Svelte preset from `@julianelda/lexis`
 - `vitest` for unit/component tests
 - `vitest-browser-svelte` and `@vitest/browser-playwright` for browser-aware Svelte test runs
-- Husky for Git hook installation via the `prepare` script
-- `nano-staged` to format and lint the staged files before a commit
+- lefthook for Git hooks, installed by the `prepare` script: `nano-staged` formats and lints the staged files before a commit, and commitlint checks that the message follows Conventional Commits

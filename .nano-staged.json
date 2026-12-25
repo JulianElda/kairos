@@ -1,7 +1,11 @@
 {
   "**/*.{js,jsx,ts,tsx}": [
-    "oxlint --no-error-on-unmatched-pattern",
+    "oxlint --fix --no-error-on-unmatched-pattern",
     "oxfmt --no-error-on-unmatched-pattern"
   ],
-  "**/*.{css,html,json,yaml,yml,md}": "oxfmt --no-error-on-unmatched-pattern"
+  "**/*.{css,html,json,yaml,yml,md}": "oxfmt --no-error-on-unmatched-pattern",
+  "**/*.{svelte}": [
+    "oxlint --fix --no-error-on-unmatched-pattern",
+    "oxfmt --no-error-on-unmatched-pattern"
+  ]
 }

@@ -15,7 +15,7 @@
           packages = with pkgs; [
             just # the root justfile
             bun # package manager and runtime
-            nodejs # node_modules/.bin/{husky,nano-staged,playwright} are #!/usr/bin/env node
+            nodejs # node_modules/.bin/{lefthook,nano-staged,playwright} are #!/usr/bin/env node
           ];
 
           # Playwright cannot use its own downloaded browsers here: the Chrome it
