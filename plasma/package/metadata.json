@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [{ "Name": "Julius Polar" }],
+    "Category": "Environment and Weather",
+    "Description": "Today's weather for your location or a city",
+    "EnabledByDefault": true,
+    "Icon": "weather-few-clouds",
+    "Id": "io.julianelda.kairos",
+    "License": "MIT",
+    "Name": "kairos",
+    "Version": "1.0.0",
+    "Website": "https://github.com/JulianElda/kairos"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-NotificationAreaCategory": "SystemServices"
+}

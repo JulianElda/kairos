@@ -42,3 +42,23 @@ dev:
 # Serve the production build.
 preview:
     bun run preview
+
+# Put the Plasma widget and its icons together in plasma/build.
+plasma-build:
+    rm -rf plasma/build
+    cp -r plasma/package plasma/build
+    cp -r icons-svg plasma/build/contents/icons
+
+# --upgrade fails when the widget is not installed yet, and --install when it is.
+#
+# Install the Plasma widget for this user. It replaces the one from Nix.
+plasma-install: plasma-build
+    kpackagetool6 --type Plasma/Applet --upgrade plasma/build || kpackagetool6 --type Plasma/Applet --install plasma/build
+
+# Remove what plasma-install installed.
+plasma-uninstall:
+    kpackagetool6 --type Plasma/Applet --remove io.julianelda.kairos
+
+# Open the Plasma widget in a window, without installing it.
+plasma-view *ARGS: plasma-build
+    plasmoidviewer --applet plasma/build {{ARGS}}

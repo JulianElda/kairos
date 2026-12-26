@@ -36,7 +36,11 @@ export default defineConfig({
         extends: true,
         test: {
           exclude: ["src/**/*.svelte.test.ts"],
-          include: ["src/lib/**/*.test.ts", "src/routes/**/*.test.ts"],
+          include: [
+            "plasma/**/*.test.ts",
+            "src/lib/**/*.test.ts",
+            "src/routes/**/*.test.ts",
+          ],
           name: "test",
         },
       },

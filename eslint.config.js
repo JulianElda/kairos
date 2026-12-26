@@ -38,4 +38,26 @@ export default defineConfig(
     },
   },
   ...oxlint.buildFromOxlintConfig(oxlintConfig),
+  {
+    // Plasma's QML engine does not parse these, and then loads no widget at all.
+    files: ["plasma/package/**/*.mjs"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        { message: "No async in QML.", selector: "[async=true]" },
+        {
+          message: "No object spread in QML.",
+          selector: "ObjectExpression > SpreadElement",
+        },
+        {
+          message: "No object rest in QML.",
+          selector: "ObjectPattern > RestElement",
+        },
+        {
+          message: "No catch without a binding in QML.",
+          selector: "CatchClause[param=null]",
+        },
+      ],
+    },
+  },
 );

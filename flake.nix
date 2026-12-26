@@ -10,12 +10,28 @@
         nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
+      packages = forAllSystems (pkgs: {
+        # The Plasma widget. A Plasma desktop finds it once it is installed.
+        plasmoid = pkgs.runCommand "kairos-plasmoid" { } ''
+          widget=$out/share/plasma/plasmoids/io.julianelda.kairos
+          mkdir -p "$widget"
+          cp -r --no-preserve=mode ${./plasma/package}/. "$widget"
+          cp -r ${./icons-svg} "$widget/contents/icons"
+        '';
+      });
+
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
             just # the root justfile
             bun # package manager and runtime
             nodejs # node_modules/.bin/{lefthook,nano-staged,playwright} are #!/usr/bin/env node
+
+            # For `just plasma-view`. As a plain package, plasma-sdk brings Qt's
+            # build hooks along, which hide the QML modules of the system's Plasma.
+            (writeShellScriptBin "plasmoidviewer" ''
+              exec ${kdePackages.plasma-sdk}/bin/plasmoidviewer "$@"
+            '')
           ];
 
           # Playwright cannot use its own downloaded browsers here: the Chrome it

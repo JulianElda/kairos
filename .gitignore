@@ -7,6 +7,7 @@ node_modules
 .wrangler
 /.svelte-kit
 /build
+/plasma/build
 
 # OS
 .DS_Store

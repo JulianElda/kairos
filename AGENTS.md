@@ -1,6 +1,6 @@
 # General
 
-- Filenames must be kebab-case.
+- Filenames must be kebab-case. QML component files are the exception: QML needs them to start with a capital letter, e.g. `WeatherIcon.qml`.
 - Files of the same feature or domain can be indicated with `.`, e.g. `my-component.ts`, `my-component.types.ts`, `my-component.api.ts`.
 - Shared utilities must be domain scoped, e.g. `string.utils.ts`, `api.utils.ts`, `build.utils.ts`.
 - Keep formatting and linting aligned with the shared lexis preset used by oxfmt and oxlint.

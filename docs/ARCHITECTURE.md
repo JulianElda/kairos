@@ -64,6 +64,27 @@ kairos is a weather app that delivers weather information based on the request l
 - Used to translate latitude/longitude into a readable location name.
 - `src/lib/apis.ts` sends `format=json` and `zoom=12`.
 
+# Plasma widget
+
+`plasma/package` is a widget for the KDE Plasma system tray, written in QML. It shares the icons in `icons-svg/` with the web app, but no code: Plasma's QML engine has no `fetch` or `Intl`, and Svelte's modules do not load there.
+
+| File in `contents/`      | Role                                                                                   |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| `code/weather.mjs`       | URLs, the values on display, and when to refresh. No QML in it, so that vitest runs it |
+| `code/weather-codes.mjs` | The descriptions of `src/lib/weather.ts`. A test compares the two                      |
+| `code/requests.mjs`      | JSON over `XMLHttpRequest`                                                             |
+| `ui/main.qml`            | State: the location, the running fetch and what is shown                               |
+| `ui/*Representation.qml` | The tray icon (`Compact`) and the panel (`Full`)                                       |
+| `ui/ConfigGeneral.qml`   | The settings page, with a city search through Open-Meteo's geocoding API               |
+
+- The QML engine is older than the one vitest uses. Syntax that it does not know, such as object spread, keeps the whole widget from loading while the tests still pass, so `eslint.config.js` forbids what is known not to work.
+- The position comes from GeoClue. Nominatim is only asked for a name when the position has moved by more than 1 km.
+- The city and its weather are replaced together, and an answer for an earlier location is dropped.
+- A timer compares the clock with the last fetch every minute, because timers stand still while the computer sleeps. Data is refreshed after 30 minutes, or after 10 when the panel opens. Without any answer it tries again every minute; after an error from the server, every 5 minutes.
+- The current hour comes from the clock and `utc_offset_seconds`, and the API's times are compared as text.
+
+`just plasma-view` opens the widget in a window without installing it. `just plasma-install` installs it for the current user, and `just plasma-uninstall` removes that copy. The flake's `plasmoid` package is the same widget for NixOS.
+
 # Third party api
 
 ## open-meteo
