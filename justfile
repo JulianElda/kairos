@@ -43,6 +43,10 @@ dev:
 preview:
     bun run preview
 
+# Draw the weather icons, for the web app and the Plasma widget.
+icons:
+    bun icons/icon.build.ts
+
 # Put the Plasma widget and its icons together in plasma/build.
 plasma-build:
     rm -rf plasma/build

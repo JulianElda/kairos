@@ -64,6 +64,20 @@ kairos is a weather app that delivers weather information based on the request l
 - Used to translate latitude/longitude into a readable location name.
 - `src/lib/apis.ts` sends `format=json` and `zoom=12`.
 
+# Weather icons
+
+`icons/` draws the weather icons from shared parts. `just icons` writes them to `icons-svg/` for the Plasma widget and to `src/lib/components/icons/NN-*.svelte` for the web app and the favicon. Do not edit those files by hand: a test compares them with what the script draws.
+
+| File in `icons/`   | Role                                                                         |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `icon.recipes.ts`  | Which parts each weather code is made of, by day and by night                |
+| `icon.parts.ts`    | The parts: sun, moon, cloud, and what falls from it                          |
+| `icon.geometry.ts` | Lines and arcs. What lies behind a cloud is cut to length, not masked        |
+| `icon.render.ts`   | The SVG files, in black for the widget and in `currentColor` for the web app |
+
+- Outlines on a 24×24 grid with one line width, and thinner lines only for snowflakes.
+- The number of marks tells light from heavy: one to three drops or flakes, two to four streaks. Each icon is shown alone, so each has to be recognisable without the others.
+
 # Plasma widget
 
 `plasma/package` is a widget for the KDE Plasma system tray, written in QML. It shares the icons in `icons-svg/` with the web app, but no code: Plasma's QML engine has no `fetch` or `Intl`, and Svelte's modules do not load there.

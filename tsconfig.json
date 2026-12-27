@@ -4,5 +4,5 @@
     "sourceMap": true,
     "strict": true
   },
-  "include": ["plasma", "src", "vite.config.ts"]
+  "include": ["icons", "plasma", "src", "vite.config.ts"]
 }
