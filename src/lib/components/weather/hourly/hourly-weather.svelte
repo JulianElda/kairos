@@ -18,7 +18,7 @@
 </script>
 
 <Card>
-  <div class="flex justify-center gap-2">
+  <div class="flex justify-center gap-4">
     {#each
       Array.from(
         { length: howMany },

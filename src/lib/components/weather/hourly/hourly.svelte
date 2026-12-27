@@ -24,13 +24,13 @@
   );
 </script>
 
-<div class="flex flex-col items-center">
+<div class="flex w-16 flex-col items-center gap-1">
   <div
     class="text-center"
     data-testid={"hourly-displaytime-" + index}>
     {displayTime}
   </div>
-  <div class="flex size-16 w-full justify-center">
+  <div class="size-12">
     <WeatherIcon
       code={weatherCode}
       {isDayIcon} />
