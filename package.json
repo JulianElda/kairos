@@ -50,7 +50,6 @@
     "playwright": "1.65.2",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
-    "svgo": "^4.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
