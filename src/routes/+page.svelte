@@ -19,7 +19,7 @@
 
 {#if data.city}
   <div
-    class="mx-auto flex min-h-full w-full max-w-sm flex-col md:max-w-md md:pb-16">
+    class="mx-auto flex min-h-full w-full max-w-sm flex-col sm:pb-16 md:max-w-md">
     <Main
       data={data.weatherData}
       location={data.city} />

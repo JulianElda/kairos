@@ -5,6 +5,7 @@
 
   import { getLocationName, getWeatherData } from "#lib/apis.ts";
 
+  import Credits from "./basic/credits.svelte";
   import Favicon from "./basic/favicon.svelte";
   import Footer from "./basic/footer.svelte";
   import Loader from "./basic/loader.svelte";
@@ -62,6 +63,7 @@
   <DetailedWeather weatherData={data} />
   <HourlyWeather weatherData={data} />
   <DailyWeather weatherData={data} />
+  <Credits />
 </div>
 
 <Footer />
